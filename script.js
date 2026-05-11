@@ -10,36 +10,45 @@ searchBtn.addEventListener("click", async () => {
 
     let movieName = searchInput.value
 
-    let url = `https://www.omdbapi.com/?apikey=${apiKey}&t=${movieName}`
+    let url = `https://www.omdbapi.com/?apikey=${apiKey}&s=${movieName}`
 
     let response = await fetch(url)
 
-    let movie = await response.json()
+    let data = await response.json()
 
-    movieContainer.innerHTML = `
+    movieContainer.innerHTML = ""
 
-        <div class="movie-details">
+    if(data.Search){
 
-            <img src="${movie.Poster}">
+        data.Search.forEach((movie) => {
 
-            <div class="details">
+            movieContainer.innerHTML += `
 
-                <h1>${movie.Title}</h1>
+                <div class="movie-card">
 
-                <p><b>Year:</b> ${movie.Year}</p>
+                    <img src="${movie.Poster}">
 
-                <p><b>Genre:</b> ${movie.Genre}</p>
+                    <div class="movie-info">
 
-                <p><b>IMDB Rating:</b> ⭐ ${movie.imdbRating}</p>
+                        <h3>${movie.Title}</h3>
 
-                <p><b>Actors:</b> ${movie.Actors}</p>
+                        <p>📅 ${movie.Year}</p>
 
-                <p><b>Plot:</b> ${movie.Plot}</p>
+                        <p>🎬 ${movie.Type}</p>
 
-            </div>
+                    </div>
 
-        </div>
+                </div>
 
-    `
+            `
+
+        })
+
+    }
+    else{
+
+        movieContainer.innerHTML = "<h1>No Movies Found</h1>"
+
+    }
 
 })
